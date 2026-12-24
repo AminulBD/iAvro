@@ -174,7 +174,9 @@ private struct Converter {
         var i = 0
         while i < s.count {
             let c = s[i]
+            // After a hasanta the র is a ra-phala (গ্র্য), not the start of a reph.
             let movable = i + 2 < s.count && c == "র" && s[i + 1] == hasanta && s[i + 2] != zwj && s[i + 2] != zwnj
+                && (i == 0 || s[i - 1] != hasanta)
             if movable {
                 pending = true
                 i += 2
