@@ -214,6 +214,8 @@ private struct Converter {
 
         // U-kar
         replace("গু", "¸")
+        // ল্গ, গ্গ and ড়্গ have glyphs of their own, so give them their গ back.
+        for first in ["ল", "গ", "\u{9DC}"] { replace(first + "্¸", first + "্গু") }
         replace("শু", "ï")
         replace("হু", "û")
         replace("্তু", "্‘")
